@@ -45,6 +45,10 @@ class Lease extends BaseEntity {
   @Column({type: 'float'})
   deposit!: number;
 
+  /* Day of the month */
+  @Column({nullable: true})
+  paymentDueDate?: number | null;
+
   /* Belongs to tenant */
   @ManyToOne(() => Tenant, {nullable: true})
   private tenant?: Relation<Tenant> | null;
